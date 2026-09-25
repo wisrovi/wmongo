@@ -62,6 +62,22 @@ class TokenManager:
             return None
 
 
+from pydantic import BaseModel
+from typing import Tuple, Type, Union
+
+
+class ForensicModel(BaseModel):
+    """Base Pydantic model with forensic audit fields for WMongo."""
+
+    create_by: Optional[int] = 1
+    create_in: Optional[datetime] = None
+    update_by: Optional[int] = None
+    update_in: Optional[datetime] = None
+    delete_by: Optional[int] = None
+    delete_in: Optional[datetime] = None
+    status: int = 1
+
+
 class WMongo:
     """Synchronous MongoDB client with dynamic permissions, notifications, and encryption."""
 
@@ -69,6 +85,7 @@ class WMongo:
 
     def __init__(
         self,
+        target: Optional[Union[Type[BaseModel], List[Type[BaseModel]], Tuple[Type[BaseModel], ...], str, dict]] = None,
         uri: str = "mongodb://localhost:27017",
         database: str = "test",
         username: Optional[str] = None,
@@ -81,61 +98,148 @@ class WMongo:
         redis_host: Optional[str] = None,
         redis_port: Optional[int] = None,
         redis_db: Optional[int] = None,
+        forensic: Optional[bool] = None,
+        models: Optional[Union[List[Type[BaseModel]], Tuple[Type[BaseModel], ...]]] = None,
+        model: Optional[Type[BaseModel]] = None,
+        client: Optional[Any] = None,
     ) -> None:
-        """Initialize MongoDB connection and Redis configuration.
+        resolved_uri = uri
+        resolved_models: Optional[list[type[BaseModel]]] = list(models) if models is not None else None
+        resolved_model: Optional[type[BaseModel]] = model
 
-        Args:
-            uri (str, optional): MongoDB URI. Defaults to "mongodb://localhost:27017".
-            database (str, optional): MongoDB database name. Defaults to "test".
-            username (Optional[str], optional): MongoDB username. Defaults to None.
-            password (Optional[str], optional): MongoDB password. Defaults to None.
-            verbose (bool, optional): Enable verbose logging. Defaults to False.
-            read_only (bool, optional): Enable read-only mode. Defaults to False.
-            enable_notifications (bool, optional): Enable notifications for changes. Defaults to False.
-            enable_notification_receiver (bool, optional): Enable receiving notifications. Defaults to False.
-            notification_callback (Optional[Callable[[str], None]], optional): Callback for received notifications. Defaults to None.
-            redis_host (Optional[str], optional): Redis host. Defaults to None.
-            redis_port (Optional[int], optional): Redis port. Defaults to None.
-            redis_db (Optional[int], optional): Redis database index. Defaults to None.
-        """
+        if isinstance(target, str):
+            resolved_uri = target
+        elif isinstance(target, dict):
+            resolved_uri = target.get("uri") or uri
+        elif isinstance(target, (list, tuple)):
+            resolved_models = list(target)
+        elif isinstance(target, type) and issubclass(target, BaseModel):
+            resolved_model = target
+
         self.verbose = verbose
         self.read_only = read_only
         self.enable_notifications = enable_notifications
         self.enable_notification_receiver = enable_notification_receiver
         self.notification_callback = notification_callback
+        self.forensic_setting = forensic
 
-        # Connect to MongoDB
-        self.client = MongoClient(uri, username=username, password=password)
-        self.db = self.client[database]
+        self._repositories: dict[Union[type[BaseModel], str], "WMongo"] = {}
+        self._repositories_by_name: dict[str, "WMongo"] = {}
+
+        if client:
+            self.client = client
+        else:
+            try:
+                self.client = MongoClient(resolved_uri, username=username, password=password)
+            except Exception:
+                self.client = None
+
+        if self.client:
+            self.db = self.client[database]
+        else:
+            self.db = None
+
+        if resolved_models is not None:
+            self.is_multi_table = True
+            self.model = None
+            self.table_name = None
+            self.forensic = False
+            for m in resolved_models:
+                self.register_model(m)
+        elif resolved_model is not None:
+            self.is_multi_table = False
+            self.model = resolved_model
+            self.table_name = getattr(resolved_model, "__tablename__", resolved_model.__name__.lower())
+
+            if forensic is None:
+                self.forensic = (
+                    issubclass(resolved_model, ForensicModel)
+                    if isinstance(resolved_model, type) and issubclass(resolved_model, BaseModel)
+                    else False
+                )
+            else:
+                self.forensic = forensic
+            self._register_repository_references(resolved_model, self)
+        else:
+            self.is_multi_table = True
+            self.model = None
+            self.table_name = None
+            self.forensic = bool(forensic)
 
         # Configure Redis
         self.use_cache = False
-        if redis_host and redis_port is not None and redis_db is not None:
+        if redis_host and redis_port is not None and redis_db is not None and redis:
             try:
                 self.redis_client = redis.Redis(
                     host=redis_host, port=redis_port, db=redis_db, decode_responses=True
                 )
                 self.redis_client.ping()
                 self.use_cache = True
-                if self.verbose:
-                    logger.info("Redis cache enabled.")
-            except (redis.ConnectionError, redis.TimeoutError):
+            except Exception:
                 self.use_cache = False
-                logger.warning("Redis is unavailable; cache will not be used.")
 
         # Configure RedisQueueManager for notifications
         self.redis_queue_manager = None
-        if self.enable_notifications or self.enable_notification_receiver:
-            if RedisQueueManager is not None:
+        if (self.enable_notifications or self.enable_notification_receiver) and RedisQueueManager and redis_host:
+            try:
                 self.redis_queue_manager = RedisQueueManager(
                     host=redis_host, port=redis_port, db=redis_db, verbose=self.verbose
                 )
-                if self.verbose:
-                    logger.info("RedisQueueManager initialized.")
-            else:
-                logger.error(
-                    "RedisQueueManager is not available. Ensure wredis is installed."
-                )
+            except Exception:
+                self.redis_queue_manager = None
+
+    def register_model(
+        self, model: type[BaseModel], forensic: Optional[bool] = None
+    ) -> "WMongo":
+        use_forensic = forensic if forensic is not None else self.forensic_setting
+        repo = WMongo(
+            model=model,
+            client=self.client,
+            forensic=use_forensic,
+        )
+        self._register_repository_references(model, repo)
+        return repo
+
+    def _register_repository_references(
+        self, model: type[BaseModel], repo: "WMongo"
+    ) -> None:
+        table_name = getattr(model, "__tablename__", model.__name__.lower())
+        model_name = model.__name__.lower()
+
+        self._repositories[model] = repo
+        self._repositories[model_name] = repo
+        self._repositories[table_name] = repo
+        self._repositories_by_name[model_name] = repo
+        self._repositories_by_name[table_name] = repo
+
+    def __getitem__(self, item: Union[type[BaseModel], str]) -> "WMongo":
+        if isinstance(item, type) and issubclass(item, BaseModel):
+            if item in self._repositories:
+                return self._repositories[item]
+        elif isinstance(item, str):
+            item_lower = item.lower()
+            if item_lower in self._repositories:
+                return self._repositories[item_lower]
+
+        if not self.is_multi_table and self.model:
+            if item == self.model or (
+                isinstance(item, str)
+                and item.lower() in (self.table_name, self.model.__name__.lower())
+            ):
+                return self
+
+        raise KeyError(f"Model or table '{item}' is not registered in WMongo registry.")
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
+
+        repositories = getattr(self, "_repositories_by_name", {})
+        name_lower = name.lower()
+        if name_lower in repositories:
+            return repositories[name_lower]
+
+        raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
 
     def insert(self, collection: str, document: Dict[str, Any]) -> Any:
         """Insert a document into a MongoDB collection and send a notification if enabled.

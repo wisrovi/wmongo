@@ -18,11 +18,26 @@ pip install wmongo
 
 The **wmongo** library offers a number of general-purpose modules.
 
-# License
+# Key Technologies & Dependencies
 
-MIT
+`wmongo` is built on modern, resilient Python technologies:
+- **PyMongo & Motor**: Official MongoDB synchronous and asynchronous drivers.
+- **Pydantic (v2)**: Data validation and declarative schema definitions.
+- **Redis (optional)**: Cache & real-time notification layer.
+- **Pytest**: Test runner for high-coverage unit testing.
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+---
+
+# Enterprise Forensic Audit & Multi-Table Management
+
+`wmongo` includes an automated ghost table / collection system for forensic audit logging (`_forensic_audit_log`).
+
+- **Disabled by default**: Set `forensic=True` on `WMongo` or `WMongoAsync` to enable automatic audit logging across all managed collections.
+- **Breadcrumb Audit Trails**: Records every `INSERT`, `UPDATE`, and `DELETE` operation with pre-change (`before`) and post-change (`after`) JSON snapshots.
+- **Zero Schema Pollution**: Ghost collections are generated isolatedly per database.
+
+License: MIT
+
 
 # Examples
 

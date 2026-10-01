@@ -30,6 +30,7 @@ class UserModel(BaseModel):
 # Insert a user synchronously
 user_data = UserModel(name="Bob", age=25).dict()
 with WMongo(database="mydb", verbose=False, **credentials) as wm:
+    assert wm.verbose is False
     if wm.has_permission(user_id="123", collection="users"):
         wm.insert("users", {"name": "Alice", "age": 30})
     else:

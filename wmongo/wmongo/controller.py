@@ -239,7 +239,10 @@ class WMongo:
         if name_lower in repositories:
             return repositories[name_lower]
 
-        raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
+        try:
+            return object.__getattribute__(self, name)
+        except AttributeError:
+            raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
 
     def insert(self, collection: str, document: Dict[str, Any]) -> Any:
         """Insert a document into a MongoDB collection and send a notification if enabled.

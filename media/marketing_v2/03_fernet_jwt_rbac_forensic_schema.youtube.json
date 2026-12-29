@@ -1,0 +1,29 @@
+{
+  "title": "Cifrado Fernet, JWT RBAC con TokenManager y Auditoría Forense en wmongo | Ep. 3/3 #Shorts",
+  "series": "wmongo v1.1.0 Seguridad",
+  "episode": "Ep. 3/3",
+  "duration_s": 30.69,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Fernet, TokenManager JWT/RBAC y Auditoría Forense"
+    },
+    {
+      "time": "00:15",
+      "title": "Esquema Forense & Ghost Table Audit"
+    }
+  ],
+  "docker_run": "pip install wmongo==1.1.0",
+  "doi": "https://github.com/wisrovi/wmongo",
+  "pinned_comment": "Prueba wOS en 10 segundos:\npip install wmongo==1.1.0\n\nPaper IEEE & DOI Zenodo: https://github.com/wisrovi/wmongo\nSiguiente episodio: 99: Lo que viene después en wmongo",
+  "tags": [
+    "wmongo",
+    "Fernet",
+    "JWT",
+    "RBAC",
+    "Security",
+    "Shorts"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Lo que viene después en wmongo: Ecosistema w* y Wisrovi Suite #Shorts",
+  "series": "wmongo Roadmap",
+  "episode": "Bonus 4/4",
+  "duration_s": 34.19,
+  "resolution": "1080x1920",
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Lo Que Viene Después en wmongo"
+    },
+    {
+      "time": "00:18",
+      "title": "Integración Ecosistema Wisrovi"
+    }
+  ],
+  "docker_run": "pip install wmongo==1.1.0",
+  "doi": "https://github.com/wisrovi/wmongo",
+  "pinned_comment": "Prueba wOS en 10 segundos:\npip install wmongo==1.1.0\n\nPaper IEEE & DOI Zenodo: https://github.com/wisrovi/wmongo\nSiguiente episodio: https://github.com/wisrovi/wmongo",
+  "tags": [
+    "wmongo",
+    "Roadmap",
+    "Python",
+    "MongoDB",
+    "Wisrovi",
+    "Shorts"
+  ]
+}

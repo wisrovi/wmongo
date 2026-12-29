@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:09,488
+En el episodio anterior vimos el CRUD multi-tabla con Pydantic. Hoy pasamos a ejecución asíncrona no bloqueante.
+
+2
+00:00:09,838 --> 00:00:17,254
+WMongoAsync encapsula Motor en doscientas setenta y siete líneas e integra RedisQueueManager de wredis sin conectores directos.
+
+3
+00:00:17,604 --> 00:00:24,588
+Cada inserción, actualización o borrado puede emitir notificaciones automáticas hacia colas Redis para microservicios reactivos.
+
+4
+00:00:24,938 --> 00:00:30,842
+En el episodio tres auditamos el cifrado Fernet, TokenManager y la tabla fantasma forense.

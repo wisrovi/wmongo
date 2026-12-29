@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:08,072
+Tras ver la capa asíncrona con Motor y Redis, hoy cerramos la trilogía con seguridad y trazabilidad.
+
+2
+00:00:08,422 --> 00:00:14,974
+wmongo integra cifrado simétrico Fernet y TokenManager para control de acceso basado en roles y tokens JWT.
+
+3
+00:00:15,324 --> 00:00:21,540
+Los tres tests de auditoría forense validan el registro automático de tablas fantasma sin afectar modelos estándar.
+
+4
+00:00:21,890 --> 00:00:26,546
+Instala wmongo con pip install wmongo y revisa el episodio final con lo que viene después.

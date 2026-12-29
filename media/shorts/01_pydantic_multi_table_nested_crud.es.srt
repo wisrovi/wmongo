@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:09,656
+En wmongo versión uno punto uno punto cero, WMongo gestiona múltiples colecciones tipadas con Pydantic en cuatrocientas setenta y nueve líneas.
+
+2
+00:00:10,006 --> 00:00:17,542
+Con register_model dinámico y acceso directo por atributos, validas documentos anidados antes de tocar MongoDB.
+
+3
+00:00:17,892 --> 00:00:24,780
+Los catorce scripts de ejemplo cubren creación, lectura por rutas anidadas, actualización parcial y borrado seguro.
+
+4
+00:00:25,130 --> 00:00:31,394
+En el próximo episodio vemos cómo WMongoAsync y RedisQueueManager llevan estos eventos en tiempo real.

@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:08,840
+Cuando instancias WMongo con read_only igual a True, tres rutas críticas de escritura quedan bloqueadas con PermissionError.
+
+2
+00:00:09,190 --> 00:00:16,318
+Las operaciones create, update y delete validan primero el modo de solo lectura y los permisos RBAC de TokenManager.
+
+3
+00:00:16,668 --> 00:00:24,204
+Además, tanto WMongo como WMongoAsync implementan el protocolo context manager para abrir y cerrar conexiones de forma determinista.
+
+4
+00:00:24,554 --> 00:00:32,090
+En el episodio cinco exploramos la caché Redis con TTL de trescientos segundos y el DTO anidado de cinco niveles.

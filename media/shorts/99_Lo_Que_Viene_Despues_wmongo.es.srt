@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:10,016
+Hemos recorrido wmongo uno punto uno punto cero de extremo a extremo: CRUD multi-tabla, Motor asíncrono con Redis y seguridad con Fernet y TokenManager.
+
+2
+00:00:10,366 --> 00:00:17,686
+Todo verificado con cinco tests unitarios, catorce ejemplos reales y sin conectores nativos fuera de la suite corporativa.
+
+3
+00:00:18,036 --> 00:00:24,228
+Lo que viene después conecta wmongo con más servicios distribuidos, observabilidad y herramientas para agentes.
+
+4
+00:00:24,578 --> 00:00:30,050
+Descarga los PDFs y gráficos en la web oficial o clona el repositorio hoy mismo.

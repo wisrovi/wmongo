@@ -1,0 +1,7 @@
+day_num,publish_date,filename,series,episode,youtube_title,docker_run,doi_or_url
+1,2026-12-29,01_pydantic_multi_table_nested_crud.mp4,wmongo v1.1.0 Arquitectura,Ep. 1/3,Pydantic Multi-Table y Nested CRUD en MongoDB con wmongo v1.1.0 | Ep. 1/3 #Shorts,pip install wmongo==1.1.0,https://github.com/wisrovi/wmongo
+2,2026-12-30,02_async_motor_redis_notifications.mp4,wmongo v1.1.0 Arquitectura,Ep. 2/3,MongoDB Asíncrono con WMongoAsync, Motor y RedisQueueManager | wmongo Ep. 2/3 #Shorts,pip install wmongo==1.1.0,https://github.com/wisrovi/wmongo
+3,2026-12-31,03_fernet_jwt_rbac_forensic_schema.mp4,wmongo v1.1.0 Seguridad,Ep. 3/3,Cifrado Fernet, JWT RBAC con TokenManager y Auditoría Forense en wmongo | Ep. 3/3 #Shorts,pip install wmongo==1.1.0,https://github.com/wisrovi/wmongo
+4,2027-01-01,04_rbac_permissions_readonly_guard.mp4,wmongo v1.1.0 Seguridad,Ep. 4/6,RBAC, read_only=True Guard y Context Manager Lifecycle en wmongo | Ep. 4/6 #Shorts,pip install wmongo==1.1.0,https://github.com/wisrovi/wmongo
+5,2027-01-02,05_redis_ttl_cache_5level_nested_dto.mp4,wmongo v1.1.0 Arquitectura,Ep. 5/6,Caché Redis ex=300 y DTO Pydantic Anidado de 5 Niveles en wmongo | Ep. 5/6 #Shorts,pip install wmongo==1.1.0,https://github.com/wisrovi/wmongo
+6,2027-01-03,99_Lo_Que_Viene_Despues_wmongo.mp4,wmongo Roadmap,Bonus 6/6,Lo que viene después en wmongo: Ecosistema w* y Wisrovi Suite #Shorts,pip install wmongo==1.1.0,https://github.com/wisrovi/wmongo

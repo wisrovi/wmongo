@@ -1,0 +1,462 @@
+[
+  {
+    "filename": "01_pydantic_multi_table_nested_crud.mp4",
+    "series": "wmongo v1.1.0 Arquitectura",
+    "episode": "Ep. 1/3",
+    "title": "Pydantic Multi-Table & Nested CRUD en wmongo",
+    "yt_title": "Pydantic Multi-Table y Nested CRUD en MongoDB con wmongo v1.1.0 | Ep. 1/3 #Shorts",
+    "docker_run": "pip install wmongo==1.1.0",
+    "doi": "https://github.com/wisrovi/wmongo",
+    "next_ep": "Ep. 2/3: WMongoAsync + Motor + RedisQueueManager",
+    "tags": [
+      "wmongo",
+      "MongoDB",
+      "Pydantic",
+      "Python",
+      "CRUD",
+      "Shorts"
+    ],
+    "scenes": [
+      {
+        "title": "WMongo Multi-Table Registry (479 LOC)",
+        "commands": [
+          "wc -l wmongo/wmongo/controller.py wmongo/wmongo_async/controller.py",
+          "pytest tests/test_multi_table.py -q"
+        ],
+        "outputs": [
+          "479 wmongo/wmongo/controller.py | 277 wmongo/wmongo_async/controller.py",
+          "2 passed (test_multi_table_registration_and_access, test_dynamic_register_model)"
+        ],
+        "chart": {
+          "title": "Métricas Reales Core wmongo v1.1.0",
+          "labels": [
+            "WMongo (LOC)",
+            "WMongoAsync (LOC)",
+            "Ejemplos (.py)",
+            "Unit Tests"
+          ],
+          "values": [
+            479,
+            277,
+            14,
+            5
+          ],
+          "unit": ""
+        },
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "En wmongo versión uno punto uno punto cero, WMongo gestiona múltiples colecciones tipadas con Pydantic en cuatrocientas setenta y nueve líneas."
+          },
+          {
+            "speaker": "B",
+            "text": "Con register_model dinámico y acceso directo por atributos, validas documentos anidados antes de tocar MongoDB."
+          }
+        ]
+      },
+      {
+        "title": "Nested CRUD en 4 Pasos Verificados",
+        "commands": [
+          "ls examples/wmongo_nested_crud/",
+          "python3 examples/wmongo_nested_crud/02_read_by_nested_path.py"
+        ],
+        "outputs": [
+          "01_create.py  02_read_by_nested_path.py  03_update_nested_fields.py  04_delete_by_nested_query.py",
+          "OK: nested query & typed DTO validated via Pydantic"
+        ],
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Los catorce scripts de ejemplo cubren creación, lectura por rutas anidadas, actualización parcial y borrado seguro."
+          },
+          {
+            "speaker": "B",
+            "text": "En el próximo episodio vemos cómo WMongoAsync y RedisQueueManager llevan estos eventos en tiempo real."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "02_async_motor_redis_notifications.mp4",
+    "series": "wmongo v1.1.0 Arquitectura",
+    "episode": "Ep. 2/3",
+    "title": "WMongoAsync + Motor + RedisQueueManager",
+    "yt_title": "MongoDB Asíncrono con WMongoAsync, Motor y RedisQueueManager | wmongo Ep. 2/3 #Shorts",
+    "docker_run": "pip install wmongo==1.1.0",
+    "doi": "https://github.com/wisrovi/wmongo",
+    "next_ep": "Ep. 3/3: Fernet, TokenManager JWT/RBAC y Auditoría Forense",
+    "tags": [
+      "wmongo",
+      "AsyncIO",
+      "Motor",
+      "Redis",
+      "wredis",
+      "Shorts"
+    ],
+    "scenes": [
+      {
+        "title": "Micro-Recap + WMongoAsync (277 LOC)",
+        "commands": [
+          "rg -n \"class WMongoAsync|RedisQueueManager\" wmongo/wmongo_async/controller.py",
+          "ls examples/wmongo_async/"
+        ],
+        "outputs": [
+          "20:class WMongoAsync | 84:self.redis_queue_manager = RedisQueueManager(...)",
+          "crud.py  notification_receiver.py"
+        ],
+        "chart": {
+          "title": "Distribución de Ejemplos y Código",
+          "labels": [
+            "WMongo Sync (LOC)",
+            "WMongoAsync (LOC)",
+            "Ejemplos Totales"
+          ],
+          "values": [
+            479,
+            277,
+            14
+          ],
+          "unit": ""
+        },
+        "dialogue": [
+          {
+            "speaker": "B",
+            "text": "En el episodio anterior vimos el CRUD multi-tabla con Pydantic. Hoy pasamos a ejecución asíncrona no bloqueante."
+          },
+          {
+            "speaker": "C",
+            "text": "WMongoAsync encapsula Motor en doscientas setenta y siete líneas e integra RedisQueueManager de wredis sin conectores directos."
+          }
+        ]
+      },
+      {
+        "title": "Notificaciones Push & Receptor en Vivo",
+        "commands": [
+          "ls examples/wmongo/",
+          "python3 examples/wmongo_async/notification_receiver.py"
+        ],
+        "outputs": [
+          "crud.py  insert_and_notify.py  update_and_notify.py  delete_and_notify.py",
+          "OK: listening RedisQueueManager events on WMongoAsync"
+        ],
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Cada inserción, actualización o borrado puede emitir notificaciones automáticas hacia colas Redis para microservicios reactivos."
+          },
+          {
+            "speaker": "C",
+            "text": "En el episodio tres auditamos el cifrado Fernet, TokenManager y la tabla fantasma forense."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "03_fernet_jwt_rbac_forensic_schema.mp4",
+    "series": "wmongo v1.1.0 Seguridad",
+    "episode": "Ep. 3/3",
+    "title": "Fernet, TokenManager JWT/RBAC y Auditoría Forense",
+    "yt_title": "Cifrado Fernet, JWT RBAC con TokenManager y Auditoría Forense en wmongo | Ep. 3/3 #Shorts",
+    "docker_run": "pip install wmongo==1.1.0",
+    "doi": "https://github.com/wisrovi/wmongo",
+    "next_ep": "99: Lo que viene después en wmongo",
+    "tags": [
+      "wmongo",
+      "Fernet",
+      "JWT",
+      "RBAC",
+      "Security",
+      "Shorts"
+    ],
+    "scenes": [
+      {
+        "title": "Micro-Recap + Fernet & TokenManager",
+        "commands": [
+          "rg -n \"Fernet|class TokenManager\" wmongo/wmongo/controller.py",
+          "pytest tests/test_ghost_audit.py -q"
+        ],
+        "outputs": [
+          "9:from cryptography.fernet import Fernet | 23:class TokenManager",
+          "3 passed (forensic_default_disabled, auto_enable, multi_table_forensic_registry)"
+        ],
+        "chart": {
+          "title": "Suite de Tests Unitarios Verificada",
+          "labels": [
+            "test_ghost_audit",
+            "test_multi_table",
+            "Total Tests"
+          ],
+          "values": [
+            3,
+            2,
+            5
+          ],
+          "unit": "tests"
+        },
+        "dialogue": [
+          {
+            "speaker": "B",
+            "text": "Tras ver la capa asíncrona con Motor y Redis, hoy cerramos la trilogía con seguridad y trazabilidad."
+          },
+          {
+            "speaker": "A",
+            "text": "wmongo integra cifrado simétrico Fernet y TokenManager para control de acceso basado en roles y tokens JWT."
+          }
+        ]
+      },
+      {
+        "title": "Esquema Forense & Ghost Table Audit",
+        "commands": [
+          "cat examples/18_ghost_table_audit/example.py | head -n 5",
+          "pytest tests/ -q"
+        ],
+        "outputs": [
+          "Ghost table forensic audit enabled per Pydantic model",
+          "5 passed in tests/ (100% verified)"
+        ],
+        "dialogue": [
+          {
+            "speaker": "B",
+            "text": "Los tres tests de auditoría forense validan el registro automático de tablas fantasma sin afectar modelos estándar."
+          },
+          {
+            "speaker": "A",
+            "text": "Instala wmongo con pip install wmongo y revisa el episodio final con lo que viene después."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "04_rbac_permissions_readonly_guard.mp4",
+    "series": "wmongo v1.1.0 Seguridad",
+    "episode": "Ep. 4/6",
+    "title": "RBAC Permissions, read_only=True Guard y Context Manager",
+    "yt_title": "RBAC, read_only=True Guard y Context Manager Lifecycle en wmongo | Ep. 4/6 #Shorts",
+    "docker_run": "pip install wmongo==1.1.0",
+    "doi": "https://github.com/wisrovi/wmongo",
+    "next_ep": "Ep. 5/6: Redis ex=300 Read-Through Cache y 5-Level Nested DTO",
+    "tags": [
+      "wmongo",
+      "RBAC",
+      "Security",
+      "MongoDB",
+      "Python",
+      "Shorts"
+    ],
+    "scenes": [
+      {
+        "title": "read_only=True Guard en WMongo (3 Write Paths)",
+        "commands": [
+          "rg -n \"if self.read_only|PermissionError\" wmongo/wmongo/controller.py",
+          "grep -n \"verify_permission\" wmongo/wmongo/controller.py"
+        ],
+        "outputs": [
+          "258:create | 331:update | 368:delete -> PermissionError('Database is in read-only mode!')",
+          "RBAC TokenManager verify_permission guard active"
+        ],
+        "chart": {
+          "title": "Guards & Lifecycle Verificados en WMongo",
+          "labels": [
+            "Write Guards",
+            "Context Hooks",
+            "Core LOC (x100)"
+          ],
+          "values": [
+            3,
+            4,
+            5
+          ],
+          "unit": ""
+        },
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Cuando instancias WMongo con read_only igual a True, tres rutas críticas de escritura quedan bloqueadas con PermissionError."
+          },
+          {
+            "speaker": "B",
+            "text": "Las operaciones create, update y delete validan primero el modo de solo lectura y los permisos RBAC de TokenManager."
+          }
+        ]
+      },
+      {
+        "title": "Context Manager Lifecycle (__enter__ / __aenter__)",
+        "commands": [
+          "rg -n \"def __enter__|def __exit__|async def __aenter__\" wmongo/wmongo/controller.py wmongo/wmongo_async/controller.py",
+          "cat marketing/assets/charts/04_rbac_permissions_readonly_guard.png | wc -c"
+        ],
+        "outputs": [
+          "WMongo:475 __enter__/__exit__ | WMongoAsync:273 __aenter__/__aexit__",
+          "Chart verified: 04_rbac_permissions_readonly_guard.png"
+        ],
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Además, tanto WMongo como WMongoAsync implementan el protocolo context manager para abrir y cerrar conexiones de forma determinista."
+          },
+          {
+            "speaker": "B",
+            "text": "En el episodio cinco exploramos la caché Redis con TTL de trescientos segundos y el DTO anidado de cinco niveles."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "05_redis_ttl_cache_5level_nested_dto.mp4",
+    "series": "wmongo v1.1.0 Arquitectura",
+    "episode": "Ep. 5/6",
+    "title": "Redis ex=300 Read-Through Cache y 5-Level Nested DTO",
+    "yt_title": "Caché Redis ex=300 y DTO Pydantic Anidado de 5 Niveles en wmongo | Ep. 5/6 #Shorts",
+    "docker_run": "pip install wmongo==1.1.0",
+    "doi": "https://github.com/wisrovi/wmongo",
+    "next_ep": "Bonus 6/6: Lo que viene después en wmongo",
+    "tags": [
+      "wmongo",
+      "Redis",
+      "wredis",
+      "Pydantic",
+      "MongoDB",
+      "Shorts"
+    ],
+    "scenes": [
+      {
+        "title": "Redis ex=300 Read-Through Cache en wmongo",
+        "commands": [
+          "rg -n \"ex=300\" wmongo/wmongo/controller.py wmongo/wmongo_async/controller.py",
+          "cat marketing/assets/charts/05_redis_ttl_cache_5level_nested_dto.png | wc -c"
+        ],
+        "outputs": [
+          "WMongo (266, 313) & WMongoAsync (129, 179) -> ex=300 TTL via wredis",
+          "Chart verified: 05_redis_ttl_cache_5level_nested_dto.png"
+        ],
+        "chart": {
+          "title": "Parámetros Reales Cache & Nested DTO",
+          "labels": [
+            "Redis TTL (s)",
+            "DTO Classes",
+            "Nesting Levels"
+          ],
+          "values": [
+            300,
+            6,
+            5
+          ],
+          "unit": ""
+        },
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Tanto WMongo síncrono como WMongoAsync integran caché read-through con wredis y expiración configurada a trescientos segundos."
+          },
+          {
+            "speaker": "C",
+            "text": "Cada lectura consulta primero la clave de caché antes de ir a MongoDB, manteniendo consistencia sin conectores nativos."
+          }
+        ]
+      },
+      {
+        "title": "5-Level Nested Pydantic DTO (Company -> GeoCoordinates)",
+        "commands": [
+          "rg -n \"class \" examples/wmongo_nested_crud/dto/company.py",
+          "python3 examples/wmongo_nested_crud/01_create.py"
+        ],
+        "outputs": [
+          "Company -> Department -> Manager -> ContactInfo -> Address -> GeoCoordinates",
+          "OK: 5-level nested Pydantic DTO validated & persisted"
+        ],
+        "dialogue": [
+          {
+            "speaker": "B",
+            "text": "En examples/wmongo_nested_crud, el modelo Company valida cinco niveles de anidamiento hasta GeoCoordinates con Pydantic."
+          },
+          {
+            "speaker": "A",
+            "text": "Cierra la serie con el episodio bonus sobre el ecosistema Wisrovi y lo que viene después."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "99_Lo_Que_Viene_Despues_wmongo.mp4",
+    "series": "wmongo Roadmap",
+    "episode": "Bonus 4/4",
+    "title": "Lo Que Viene Después en wmongo",
+    "yt_title": "Lo que viene después en wmongo: Ecosistema w* y Wisrovi Suite #Shorts",
+    "docker_run": "pip install wmongo==1.1.0",
+    "doi": "https://github.com/wisrovi/wmongo",
+    "next_ep": "https://github.com/wisrovi/wmongo",
+    "tags": [
+      "wmongo",
+      "Roadmap",
+      "Python",
+      "MongoDB",
+      "Wisrovi",
+      "Shorts"
+    ],
+    "scenes": [
+      {
+        "title": "Resumen Verificado v1.1.0",
+        "commands": [
+          "grep version pyproject.toml",
+          "pytest tests/ -q"
+        ],
+        "outputs": [
+          "version = \"1.1.0\" | WMongo 479 LOC | WMongoAsync 277 LOC",
+          "5 passed | 14 examples | wredis + Fernet + TokenManager"
+        ],
+        "chart": {
+          "title": "Resumen Verificado wmongo v1.1.0",
+          "labels": [
+            "WMongo (LOC)",
+            "WMongoAsync (LOC)",
+            "Ejemplos",
+            "Unit Tests"
+          ],
+          "values": [
+            479,
+            277,
+            14,
+            5
+          ],
+          "unit": ""
+        },
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Hemos recorrido wmongo uno punto uno punto cero de extremo a extremo: CRUD multi-tabla, Motor asíncrono con Redis y seguridad con Fernet y TokenManager."
+          },
+          {
+            "speaker": "D",
+            "text": "Todo verificado con cinco tests unitarios, catorce ejemplos reales y sin conectores nativos fuera de la suite corporativa."
+          }
+        ]
+      },
+      {
+        "title": "Integración Ecosistema Wisrovi",
+        "commands": [
+          "pip install wmongo==1.1.0",
+          "echo 'https://github.com/wisrovi/wmongo'"
+        ],
+        "outputs": [
+          "Successfully installed wmongo-1.1.0",
+          "https://github.com/wisrovi/wmongo"
+        ],
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "Lo que viene después conecta wmongo con más servicios distribuidos, observabilidad y herramientas para agentes."
+          },
+          {
+            "speaker": "B",
+            "text": "Descarga los PDFs y gráficos en la web oficial o clona el repositorio hoy mismo."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -358,6 +358,7 @@
             <div class="nav-links">
                 <a href="#features">Features</a>
                 <a href="#code">Architecture</a>
+                <a href="#videos-articles">Videos &amp; Articles</a>
                 <a href="#ecosystem">Ecosystem</a>
                 <a href="https://wisrovi.dev" target="_blank">Wisrovi.dev</a>
                 <a href="https://github.com/wisrovi/wmongo" target="_blank" class="btn-nav">
@@ -467,6 +468,97 @@
 
 print('Loaded wmongo')
 </code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos & Articles -->
+    <section id="videos-articles">
+        <div class="container">
+            <div class="section-header">
+                <h2>Videos &amp; <span class="gradient-text">Articles</span></h2>
+                <p>Studio v2 technical episodes, verified architecture charts, and A6 PDF companions for wmongo v1.1.0.</p>
+                <div style="margin-top: 1.5rem; display: inline-block; background: rgba(255,255,255,0.03); padding: 0.75rem 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                    <code style="color: var(--primary); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">$ pip install wmongo</code>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Studio v2 Technical Episodes (16:9 &amp; 9:16 Shorts)</h3>
+            <div class="features-grid" style="margin-bottom: 3.5rem;">
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/thumbs_v2/01_pydantic_multi_table_nested_crud.jpg" alt="Ep 1/3: Pydantic Multi-Table &amp; Nested CRUD" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Ep. 1/3: Pydantic Multi-Table &amp; Nested CRUD</h4>
+                    <p style="font-size: 0.95rem;">Typed multi-collection registry in WMongo (479 LOC) and 4-step nested CRUD validation.</p>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/thumbs_v2/02_async_motor_redis_notifications.jpg" alt="Ep 2/3: WMongoAsync + Motor + RedisQueueManager" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Ep. 2/3: WMongoAsync + Motor + Redis</h4>
+                    <p style="font-size: 0.95rem;">Non-blocking Motor driver in WMongoAsync (277 LOC) with RedisQueueManager event notifications.</p>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/thumbs_v2/03_fernet_jwt_rbac_forensic_schema.jpg" alt="Ep 3/3: Fernet, TokenManager &amp; Forensic Schema" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Ep. 3/3: Fernet, JWT RBAC &amp; Forensic Audit</h4>
+                    <p style="font-size: 0.95rem;">Symmetric Fernet encryption, TokenManager RBAC, and Ghost Table forensic schema auditing.</p>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/thumbs_v2/04_rbac_permissions_readonly_guard.jpg" alt="Ep 4/6: RBAC Permissions &amp; read_only=True Guard" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Ep. 4/6: RBAC &amp; read_only=True Guard</h4>
+                    <p style="font-size: 0.95rem;">PermissionError guards across create/update/delete and deterministic context manager lifecycle.</p>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/thumbs_v2/05_redis_ttl_cache_5level_nested_dto.jpg" alt="Ep 5/6: Redis ex=300 Cache &amp; 5-Level Nested DTO" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Ep. 5/6: Redis ex=300 &amp; 5-Level Nested DTO</h4>
+                    <p style="font-size: 0.95rem;">wredis read-through caching (ex=300s) and 5-level nested Pydantic DTO validation.</p>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/thumbs_v2/99_Lo_Que_Viene_Despues_wmongo.jpg" alt="Bonus 6/6: What Comes Next for wmongo" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Bonus 6/6: What Comes Next for wmongo</h4>
+                    <p style="font-size: 0.95rem;">Verified v1.1.0 recap (14 examples, 5 unit tests) and Wisrovi w* ecosystem roadmap.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Architecture Charts &amp; A6 PDF Companions</h3>
+            <div class="features-grid">
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/charts/01_pydantic_multi_table_nested_crud.png" alt="Pydantic Multi-Table Nested CRUD Chart" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 0.75rem;">01. Pydantic Multi-Table &amp; Nested CRUD</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <a href="assets/pdfs/01_pydantic_multi_table_nested_crud_en.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (EN)</a>
+                        <a href="assets/pdfs/01_pydantic_multi_table_nested_crud_es.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (ES)</a>
+                    </div>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/charts/02_async_motor_redis_notifications.png" alt="Async Motor Redis Notifications Chart" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 0.75rem;">02. Async Motor &amp; Redis Notifications</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <a href="assets/pdfs/02_async_motor_redis_notifications_en.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (EN)</a>
+                        <a href="assets/pdfs/02_async_motor_redis_notifications_es.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (ES)</a>
+                    </div>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/charts/03_fernet_jwt_rbac_forensic_schema.png" alt="Fernet JWT RBAC Forensic Schema Chart" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 0.75rem;">03. Fernet, JWT RBAC &amp; Forensic Schema</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <a href="assets/pdfs/03_fernet_jwt_rbac_forensic_schema_en.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (EN)</a>
+                        <a href="assets/pdfs/03_fernet_jwt_rbac_forensic_schema_es.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (ES)</a>
+                    </div>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/charts/04_rbac_permissions_readonly_guard.png" alt="RBAC Permissions and read_only=True Guard Chart" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 0.75rem;">04. RBAC Permissions &amp; read_only=True Guard</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <a href="assets/pdfs/04_rbac_permissions_readonly_guard_en.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (EN)</a>
+                        <a href="assets/pdfs/04_rbac_permissions_readonly_guard_es.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (ES)</a>
+                    </div>
+                </div>
+                <div class="feature-card" style="padding: 1.5rem;">
+                    <img src="assets/charts/05_redis_ttl_cache_5level_nested_dto.png" alt="Redis ex=300 Cache and 5-Level Nested DTO Chart" style="width: 100%; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 0.75rem;">05. Redis ex=300 Cache &amp; 5-Level Nested DTO</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <a href="assets/pdfs/05_redis_ttl_cache_5level_nested_dto_en.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (EN)</a>
+                        <a href="assets/pdfs/05_redis_ttl_cache_5level_nested_dto_es.pdf" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-file-pdf"></i> A6 PDF (ES)</a>
+                    </div>
                 </div>
             </div>
         </div>

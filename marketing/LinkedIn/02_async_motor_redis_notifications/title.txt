@@ -1,0 +1,1 @@
+Sync PyMongo + Async Motor & Real-Time Redis Pub/Sub in wmongo v1.1.0

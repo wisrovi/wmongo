@@ -1,0 +1,1 @@
+Collection RBAC, read_only Guards & Context Lifecycle in wmongo v1.1.0

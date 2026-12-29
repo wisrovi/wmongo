@@ -1,0 +1,1 @@
+CRUD Pydantic Anidado en 5 Niveles y Registro Multi-Tabla en wmongo v1.1.0

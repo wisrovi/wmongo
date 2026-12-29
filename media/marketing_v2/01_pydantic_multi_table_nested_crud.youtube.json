@@ -1,0 +1,29 @@
+{
+  "title": "Pydantic Multi-Table y Nested CRUD en MongoDB con wmongo v1.1.0 | Ep. 1/3 #Shorts",
+  "series": "wmongo v1.1.0 Arquitectura",
+  "episode": "Ep. 1/3",
+  "duration_s": 35.74,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Pydantic Multi-Table & Nested CRUD en wmongo"
+    },
+    {
+      "time": "00:17",
+      "title": "Nested CRUD en 4 Pasos Verificados"
+    }
+  ],
+  "docker_run": "pip install wmongo==1.1.0",
+  "doi": "https://github.com/wisrovi/wmongo",
+  "pinned_comment": "Prueba wOS en 10 segundos:\npip install wmongo==1.1.0\n\nPaper IEEE & DOI Zenodo: https://github.com/wisrovi/wmongo\nSiguiente episodio: Ep. 2/3: WMongoAsync + Motor + RedisQueueManager",
+  "tags": [
+    "wmongo",
+    "MongoDB",
+    "Pydantic",
+    "Python",
+    "CRUD",
+    "Shorts"
+  ]
+}

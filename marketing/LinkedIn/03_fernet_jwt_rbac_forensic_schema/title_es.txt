@@ -1,0 +1,1 @@
+Cifrado Fernet, JWT HS256, RBAC y ForensicModel en wmongo v1.1.0

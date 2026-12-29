@@ -1,0 +1,29 @@
+{
+  "title": "RBAC, read_only=True Guard y Context Manager Lifecycle en wmongo | Ep. 4/6 #Shorts",
+  "series": "wmongo v1.1.0 Seguridad",
+  "episode": "Ep. 4/6",
+  "duration_s": 36.44,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "RBAC Permissions, read_only=True Guard y Context Manager"
+    },
+    {
+      "time": "00:16",
+      "title": "Context Manager Lifecycle (__enter__ / __aenter__)"
+    }
+  ],
+  "docker_run": "pip install wmongo==1.1.0",
+  "doi": "https://github.com/wisrovi/wmongo",
+  "pinned_comment": "Prueba wOS en 10 segundos:\npip install wmongo==1.1.0\n\nPaper IEEE & DOI Zenodo: https://github.com/wisrovi/wmongo\nSiguiente episodio: Ep. 5/6: Redis ex=300 Read-Through Cache y 5-Level Nested DTO",
+  "tags": [
+    "wmongo",
+    "RBAC",
+    "Security",
+    "MongoDB",
+    "Python",
+    "Shorts"
+  ]
+}

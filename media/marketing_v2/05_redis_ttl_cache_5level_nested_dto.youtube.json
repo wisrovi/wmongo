@@ -1,0 +1,29 @@
+{
+  "title": "Caché Redis ex=300 y DTO Pydantic Anidado de 5 Niveles en wmongo | Ep. 5/6 #Shorts",
+  "series": "wmongo v1.1.0 Arquitectura",
+  "episode": "Ep. 5/6",
+  "duration_s": 35.37,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Redis ex=300 Read-Through Cache y 5-Level Nested DTO"
+    },
+    {
+      "time": "00:16",
+      "title": "5-Level Nested Pydantic DTO (Company -> GeoCoordinates)"
+    }
+  ],
+  "docker_run": "pip install wmongo==1.1.0",
+  "doi": "https://github.com/wisrovi/wmongo",
+  "pinned_comment": "Prueba wOS en 10 segundos:\npip install wmongo==1.1.0\n\nPaper IEEE & DOI Zenodo: https://github.com/wisrovi/wmongo\nSiguiente episodio: Bonus 6/6: Lo que viene después en wmongo",
+  "tags": [
+    "wmongo",
+    "Redis",
+    "wredis",
+    "Pydantic",
+    "MongoDB",
+    "Shorts"
+  ]
+}

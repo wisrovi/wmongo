@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:08,624
+Tanto WMongo síncrono como WMongoAsync integran caché read-through con wredis y expiración configurada a trescientos segundos.
+
+2
+00:00:08,974 --> 00:00:16,390
+Cada lectura consulta primero la clave de caché antes de ir a MongoDB, manteniendo consistencia sin conectores nativos.
+
+3
+00:00:16,740 --> 00:00:26,004
+En examples/wmongo_nested_crud, el modelo Company valida cinco niveles de anidamiento hasta GeoCoordinates con Pydantic.
+
+4
+00:00:26,354 --> 00:00:31,226
+Cierra la serie con el episodio bonus sobre el ecosistema Wisrovi y lo que viene después.

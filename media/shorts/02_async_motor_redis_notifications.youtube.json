@@ -1,0 +1,29 @@
+{
+  "title": "MongoDB Asíncrono con WMongoAsync, Motor y RedisQueueManager | wmongo Ep. 2/3 #Shorts",
+  "series": "wmongo v1.1.0 Arquitectura",
+  "episode": "Ep. 2/3",
+  "duration_s": 34.98,
+  "resolution": "1080x1920",
+  "fps": 30,
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "WMongoAsync + Motor + RedisQueueManager"
+    },
+    {
+      "time": "00:17",
+      "title": "Notificaciones Push & Receptor en Vivo"
+    }
+  ],
+  "docker_run": "pip install wmongo==1.1.0",
+  "doi": "https://github.com/wisrovi/wmongo",
+  "pinned_comment": "Prueba wOS en 10 segundos:\npip install wmongo==1.1.0\n\nPaper IEEE & DOI Zenodo: https://github.com/wisrovi/wmongo\nSiguiente episodio: Ep. 3/3: Fernet, TokenManager JWT/RBAC y Auditoría Forense",
+  "tags": [
+    "wmongo",
+    "AsyncIO",
+    "Motor",
+    "Redis",
+    "wredis",
+    "Shorts"
+  ]
+}
